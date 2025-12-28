@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Navbar Challenge</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Global Reset & Base Styles */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f4f4f4;
+            line-height: 1.6;
+        }
+
+        /* Navbar Base Styles */
+        .navbar {
+            background-color: #333;
+            color: white;
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .navbar-brand {
+            color: white;
+            text-decoration: none;
+            font-size: 1.5em;
+            font-weight: bold;
+        }
+
+        .navbar-nav {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex; /* Default to horizontal for large screens */
+        }
+
+        .nav-item {
+            margin-left: 20px;
+        }
+
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            padding: 8px 15px;
+            display: block;
+        }
+
+        /* Hamburger Toggler - Hidden by default on large screens */
+        .navbar-toggler {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.8em;
+            cursor: pointer;
+        }
+
+        /* Main content styling */
+        main {
+            padding: 20px;
+            max-width: 1200px;
+            margin: 20px auto;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        /* คุณจะเขียน CSS สำหรับ Responsive Design และ Interactive Elements เพิ่มเติมที่นี่ */
+        /* เช่น Media Queries, Hover Effects, Transitions และการจัดการ .navbar-nav.active */
+            .nav-link {
+    transition: background-color 0.3s ease color 0.3s ease;
+}
+.nav-link:hover {
+    background-color: #555;
+    border-radius: 4px;
+}
+/* Responsive Design */
+@media (max-width: 768px) {
+
+    /* แสดงปุ่ม Hamburger */
+    .navbar-toggler {
+        display: block;
+    }
+
+    /* ซ่อนเมนูเริ่มต้น */
+    .navbar-nav {
+        max-height: 0; overflow: hidden; opacity: 0; visibility: hidden;
+         transition: max-height 0.5s ease-out opacity 0.5s ease-out visibility 0.5s ease-out;
+        flex-direction: column;
+        width: 100%;
+        background-color: #333;
+        position: absolute;
+        top: 60px;
+        left: 0;
+    }
+
+    /* เมื่อกด Hamburger แล้ว */
+    .navbar-nav.active {
+    max-height: 300px;
+    opacity: 1; visibility: visible;
+    }
+
+    .nav-item {
+        margin: 0;
+        border-top: 1px solid #444;
+    }
+
+    .nav-link {
+        padding: 15px;
+    }
+}
+
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="#" class="navbar-brand">MyBrand</a>
+        <button class="navbar-toggler" aria-label="Toggle navigation">
+            <i class="fas fa-bars"></i>
+        </button>
+        <ul class="navbar-nav">
+            <li class="nav-item"><a href="#" class="nav-link">หน้าแรก</a></li>
+            <li class="nav-item"><a href="#" class="nav-link">เกี่ยวกับเรา</a></li>
+            <li class="nav-item"><a href="#" class="nav-link">บริการ</a></li>
+            <li class="nav-item"><a href="#" class="nav-link">ติดต่อ</a></li>
+        </ul>
+    </nav>
+    <main>
+        <h1>เนื้อหาหลักของหน้า</h1>
+        <p>ลองปรับขนาดหน้าต่างเบราว์เซอร์เพื่อดูการทำงานของแถบนำทาง</p>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+    </main>
+    <script>
+        // JavaScript สำหรับการสลับคลาส 'active' ให้กับเมนูเมื่อคลิก Hamburger
+        document.querySelector('.navbar-toggler').addEventListener('click', () => {
+            document.querySelector('.navbar-nav').classList.toggle('active');
+        });
+    </script>
+</body>
+</html>
